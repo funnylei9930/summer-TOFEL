@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TOEFL 暑假词汇训练</title>
+    <link rel="icon" href="./assets/favicon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">T</span>
+          <div>
+            <h1>TOEFL 暑假词汇训练</h1>
+            <p id="todayLine">今日计划</p>
+          </div>
+        </div>
+        <nav class="tabs" aria-label="主导航">
+          <button class="tab is-active" data-view="study">背</button>
+          <button class="tab" data-view="review">复习</button>
+          <button class="tab" data-view="quiz">考</button>
+          <button class="tab" data-view="match">消消乐</button>
+          <button class="tab" data-view="stats">进度</button>
+        </nav>
+      </header>
+
+      <section class="banner" aria-label="学习横幅">
+        <img src="./assets/study-banner.png" alt="" />
+        <div class="banner-copy">
+          <p>Summer TOEFL Vocabulary</p>
+          <strong id="bannerMetric">1545 词待掌握</strong>
+        </div>
+      </section>
+
+      <main>
+        <section class="view is-visible" id="view-study">
+          <div class="section-head">
+            <div>
+              <h2>今日背词</h2>
+              <p id="dailySummary"></p>
+            </div>
+            <div class="study-controls">
+              <label class="date-control">
+                <span>任务开始日</span>
+                <input id="startDateInput" type="date" />
+              </label>
+              <label class="date-control">
+                <span>启动为 DAY</span>
+                <input id="taskStartDayInput" type="number" min="1" step="1" />
+              </label>
+              <button class="ghost-btn" id="restartTask">重启任务</button>
+            </div>
+          </div>
+          <div class="task-panel">
+            <div class="task-panel-head">
+              <div>
+                <h3>每日任务清单</h3>
+                <p id="taskSummary"></p>
+              </div>
+              <div class="task-badges" id="taskBadges"></div>
+            </div>
+            <div class="task-checklist" id="taskChecklist"></div>
+            <div class="task-calendar-head">
+              <strong>打卡日历</strong>
+              <span id="taskCalendarSummary"></span>
+            </div>
+            <div class="task-calendar" id="taskCalendar"></div>
+          </div>
+          <div class="daily-grid" id="dailyGrid"></div>
+          <div class="study-panel" id="studyPanel"></div>
+        </section>
+
+        <section class="view" id="view-review">
+          <div class="section-head">
+            <div>
+              <h2>艾宾浩斯复习</h2>
+              <p id="reviewSummary"></p>
+            </div>
+            <button class="primary-btn" id="startDueReview">开始复习</button>
+          </div>
+          <div class="review-list" id="reviewList"></div>
+        </section>
+
+        <section class="view" id="view-quiz">
+          <div class="section-head">
+            <div>
+              <h2>测试</h2>
+              <p id="quizSummary"></p>
+            </div>
+            <button class="ghost-btn" id="resetQuiz">换一组</button>
+          </div>
+          <div class="controls-row">
+            <label>
+              <span>词库范围</span>
+              <select id="quizScope">
+                <option value="untested">已学未考全部</option>
+                <option value="learnedDue">已学已考 · 艾宾浩斯</option>
+                <option value="learnedAll">已学全部</option>
+                <option value="star">已学已考 · 星级</option>
+              </select>
+            </label>
+            <label id="quizStarWrap">
+              <span>星级</span>
+              <select id="quizStar">
+                <option value="1">1 星以上</option>
+                <option value="2">2 星以上</option>
+                <option value="3">3 星以上</option>
+                <option value="4">4 星以上</option>
+                <option value="5">5 星</option>
+              </select>
+            </label>
+          </div>
+          <div class="mode-grid">
+            <button class="mode-btn is-active" data-mode="zhToEn">看中文写英文</button>
+            <button class="mode-btn" data-mode="listenType">听英文写英文</button>
+            <button class="mode-btn" data-mode="enChoice">看英文选四义</button>
+            <button class="mode-btn" data-mode="listenChoice">听英文选四义</button>
+          </div>
+          <div class="quiz-panel" id="quizPanel"></div>
+        </section>
+
+        <section class="view" id="view-match">
+          <div class="section-head">
+            <div>
+              <h2>中英文匹配消消乐</h2>
+              <p id="matchSummary"></p>
+            </div>
+            <button class="primary-btn" id="startMatch">开始</button>
+          </div>
+          <div class="controls-row">
+            <label>
+              <span>词库范围</span>
+              <select id="matchScope">
+                <option value="untested">已学未考全部</option>
+                <option value="learnedAll">已学全部</option>
+                <option value="learnedDue">已学已考 · 艾宾浩斯</option>
+                <option value="star">已学已考 · 星级</option>
+              </select>
+            </label>
+            <label id="matchStarWrap">
+              <span>星级</span>
+              <select id="matchStar">
+                <option value="1">1 星以上</option>
+                <option value="2">2 星以上</option>
+                <option value="3">3 星以上</option>
+                <option value="4">4 星以上</option>
+                <option value="5">5 星</option>
+              </select>
+            </label>
+          </div>
+          <div class="match-status" id="matchStatus"></div>
+          <div class="match-board" id="matchBoard"></div>
+          <div class="rankings" id="rankings"></div>
+        </section>
+
+        <section class="view" id="view-stats">
+          <div class="section-head">
+            <div>
+              <h2>学习进度</h2>
+              <p>数据保存在当前浏览器</p>
+            </div>
+            <button class="danger-btn" id="resetAll">清空进度</button>
+          </div>
+          <div class="stats-grid" id="statsGrid"></div>
+          <div class="source-progress" id="sourceProgress"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
